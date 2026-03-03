@@ -2,6 +2,24 @@ import { useState } from 'react';
 import './App.css';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { 
+  faGraduationCap, 
+  faUserTie, 
+  faUsers, 
+  faSchool, 
+  faRocket, 
+  faCode, 
+  faTrophy, 
+  faLaptopCode, 
+  faHeart, 
+  faChevronLeft, 
+  faChevronRight, 
+  faQuoteLeft, 
+  faPhone, 
+  faEnvelope, 
+  faMapMarkerAlt 
+} from '@fortawesome/free-solid-svg-icons';
 
 function App() {
   const teamSlides = [
@@ -37,10 +55,6 @@ function App() {
             African space hub.
           </p>
         </div>
-
-        <div className='heroImageWrap'>
-          <img src='/images/image3.png' alt='Satellite illustration' className='heroImage' />
-        </div>
       </section>
 
       <section className='pathSection'>
@@ -54,7 +68,9 @@ function App() {
 
         <div className='pathCards'>
           <article className='pathCard'>
-            <div className='pathIcon studentIcon'>🎓</div>
+            <div className='pathIcon studentIcon'>
+               <FontAwesomeIcon icon={faGraduationCap} />
+            </div>
             <h3>I'm a Student</h3>
             <p>
               Explore our training programs and e-learning platform to start your journey in space
@@ -65,7 +81,9 @@ function App() {
           </article>
 
           <article className='pathCard'>
-            <div className='pathIcon professionalIcon'>👥</div>
+            <div className='pathIcon professionalIcon'>
+               <FontAwesomeIcon icon={faUserTie} />
+            </div>
             <h3>I'm a Professional</h3>
             <p>
               Discover partnership opportunities and learn how your organization can support the
@@ -85,19 +103,25 @@ function App() {
 
         <div className='milestoneGrid'>
           <article className='milestoneCard'>
-            <div className='milestoneIcon'>👥</div>
+            <div className='milestoneIcon'>
+               <FontAwesomeIcon icon={faUsers} />
+            </div>
             <h3>100+</h3>
             <p>Students Empowered</p>
           </article>
 
           <article className='milestoneCard'>
-            <div className='milestoneIcon'>🎓</div>
+            <div className='milestoneIcon'>
+               <FontAwesomeIcon icon={faSchool} />
+            </div>
             <h3>3</h3>
             <p>Schools Reached</p>
           </article>
 
           <article className='milestoneCard'>
-            <div className='milestoneIcon'>🚀</div>
+            <div className='milestoneIcon'>
+               <FontAwesomeIcon icon={faRocket} />
+            </div>
             <h3>1</h3>
             <p>CanSat Launch</p>
           </article>
@@ -121,7 +145,9 @@ function App() {
 
         <div className='productsGrid'>
           <article className='productCard productCardBlue'>
-            <div className='productIcon'>❮❯</div>
+            <div className='productIcon'>
+                <FontAwesomeIcon icon={faCode} />
+            </div>
             <h3>CanSat Training</h3>
             <p>
               We empower students to master the art of design and engineering. In our sessions,
@@ -134,7 +160,9 @@ function App() {
           </article>
 
           <article className='productCard productCardPink'>
-            <div className='productIcon'>🏆</div>
+            <div className='productIcon'>
+                <FontAwesomeIcon icon={faTrophy} />
+            </div>
             <h3>CanSat Launch Competition</h3>
             <p>
               The Annual CanSat Launch Competition takes place over the course of three exciting
@@ -147,7 +175,9 @@ function App() {
           </article>
 
           <article className='productCard productCardGreen'>
-            <div className='productIcon'>🎓</div>
+            <div className='productIcon'>
+                <FontAwesomeIcon icon={faLaptopCode} />
+            </div>
             <h3>CanSat E-learning</h3>
             <p>
               Welcome to our self-paced CanSat curriculum! Through our online learning platform,
@@ -160,7 +190,9 @@ function App() {
           </article>
 
           <article className='productCard productCardOrange'>
-            <div className='productIcon'>♡</div>
+            <div className='productIcon'>
+                <FontAwesomeIcon icon={faHeart} />
+            </div>
             <h3>X Factor Projects</h3>
             <p>
               Support our X Factor projects and help students from disadvantaged communities gain
@@ -240,7 +272,7 @@ function App() {
 
           <div className='sliderControls'>
             <button type='button' className='sliderArrow' onClick={prevSlide} aria-label='Previous slide'>
-              ‹
+               <FontAwesomeIcon icon={faChevronLeft} />
             </button>
 
             <div className='sliderDots'>
@@ -256,7 +288,7 @@ function App() {
             </div>
 
             <button type='button' className='sliderArrow' onClick={nextSlide} aria-label='Next slide'>
-              ›
+               <FontAwesomeIcon icon={faChevronRight} />
             </button>
           </div>
         </div>
@@ -272,17 +304,19 @@ function App() {
           <button type='button' className='viewAllButton'>View all</button>
           <div className='successNav'>
             <button type='button' className='successArrow' aria-label='Previous stories'>
-              ‹
+               <FontAwesomeIcon icon={faChevronLeft} />
             </button>
             <button type='button' className='successArrow' aria-label='Next stories'>
-              ›
+               <FontAwesomeIcon icon={faChevronRight} />
             </button>
           </div>
         </div>
 
         <div className='storyGrid'>
           <article className='storyCard'>
-            <p className='quoteMark'>“</p>
+            <div className='quoteMark'>
+               <FontAwesomeIcon icon={faQuoteLeft} />
+            </div>
             <p className='storyText'>
               "The CanSat program at my primary school in Machakos was an unforgettable
               experience! My team participated in the egg parachute challenge, and I'm proud to say
@@ -296,7 +330,9 @@ function App() {
           </article>
 
           <article className='storyCard'>
-            <p className='quoteMark'>“</p>
+            <div className='quoteMark'>
+               <FontAwesomeIcon icon={faQuoteLeft} />
+            </div>
             <p className='storyText'>
               "CanSat Kenya provided me with valuable training, and I was able to successfully code
               an LED to blink using Arduino. My goal is to develop a cansat that I can deploy using
@@ -309,7 +345,9 @@ function App() {
           </article>
 
           <article className='storyCard'>
-            <p className='quoteMark'>“</p>
+            <div className='quoteMark'>
+               <FontAwesomeIcon icon={faQuoteLeft} />
+            </div>
             <p className='storyText'>
               "The CanSat Kenya training has opened my eyes. I never realized that the moon is a
               natural satellite until now. This knowledge has sparked my curiosity and appreciation
@@ -335,7 +373,9 @@ function App() {
 
         <div className='contactInfo'>
           <div className='contactItem'>
-            <div className='contactIcon'>📞</div>
+            <div className='contactIcon'>
+               <FontAwesomeIcon icon={faPhone} />
+            </div>
             <div>
               <h3>Phone</h3>
               <p>+254725921169</p>
@@ -343,7 +383,9 @@ function App() {
           </div>
 
           <div className='contactItem'>
-            <div className='contactIcon'>✉</div>
+            <div className='contactIcon'>
+               <FontAwesomeIcon icon={faEnvelope} />
+            </div>
             <div>
               <h3>Email</h3>
               <p>cansatkenya@gmail.com</p>
@@ -351,7 +393,9 @@ function App() {
           </div>
 
           <div className='contactItem'>
-            <div className='contactIcon'>📍</div>
+            <div className='contactIcon'>
+               <FontAwesomeIcon icon={faMapMarkerAlt} />
+            </div>
             <div>
               <h3>Location</h3>
               <p>University Way, Nairobi Kenya</p>

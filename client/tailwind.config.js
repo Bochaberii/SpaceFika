@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Poppins", "system-ui", "sans-serif"]
+        sans: ["Inter", "system-ui", "sans-serif"]
       },
       colors: {
         primary: "#2D1B69",

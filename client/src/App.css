@@ -1,24 +1,49 @@
-/*Navbar Styles*/
+/* Navbar Styles */
 .Navbar {
-    background-color: #361759;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: transparent;
+    padding: 0;
+    height: 75px;
+    transition: all 0.3s ease;
+}
+
+/* Scrolled state: Fixed navbar with white background */
+.Navbar.scrolled {
+    position: fixed;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .navTopBar {
     display: none;
     align-items: center;
     justify-content: space-between;
-    padding: 7px 20px;
+    width: 100%;
 }
 
 .navList {
     list-style-type: none;
     margin: 0;
-    padding: 0 20px 8px 20px;
-    background-color: #361759 ;
+    padding: 0;
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 2px;
+    gap: 2rem;
+    height: 100%;
+    width: 100%;
 }
 
 .logo {
@@ -32,77 +57,103 @@
 .navList a {
     display: inline-flex;
     align-items: center;
-    padding: 10px 16px;
+    padding: 0.5rem 1rem;
     color: white;
     text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Dark text when scrolled */
+.Navbar.scrolled .navList a {
+    color: #2c3e50;
+}
+
+.navList a:hover {
+    opacity: 0.8;
 }
 
 .logoLink {
-    padding: 6px 10px !important;
+    padding: 0.5rem !important;
+    display: flex;
+    align-items: center;
 }
 
 .logoImage {
-    width: 116px;
+    width: 110px;
     height: auto;
     display: block;
 }
 
-/*Hero Section Styles*/
 .heroSection {
-    background-color: #361759;
-    background-image: linear-gradient(rgba(54, 23, 89, 0.92), rgba(54, 23, 89, 0.92)), url('/images/watch_tower.jpg');
-    background-repeat: no-repeat, no-repeat;
-    background-position: center, center;
-    background-size: cover, cover;
+    position: relative;
+    background-color: #3b1a62;
+    background-image: linear-gradient(rgba(59, 26, 98, 0.85), rgba(59, 26, 98, 0.85)), url('/images/watch_tower.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
     color: white;
     display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    padding: 22px 32px 34px 32px !important;
+    text-align: center;
+    min-height: 100vh;
+    padding: 0 2rem;
+}
+
+/* Add padding to compensate when navbar becomes fixed */
+body.navbar-scrolled .heroSection {
+    padding-top: 75px;
 }
 
 .heroContent {
-    max-width: 620px;
+    max-width: 900px; /* Wider content area since no image */
 }
 
 .heroContent h1 {
-    font-size: clamp(2rem, 3.4vw, 2.8rem);
+    font-size: clamp(3rem, 5vw, 4.5rem); /* Larger font for hero */
     line-height: 1.1;
     font-weight: 700;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .heroContent p {
-    font-size: clamp(1rem, 1.3vw, 1.18rem);
-    line-height: 1.35;
-    color: #f4eefb;
+    font-size: clamp(1.2rem, 1.5vw, 1.4rem); /* Larger text */
+    line-height: 1.5;
+    color: #e0e7ff;
+    max-width: 800px;
+    margin: 0 auto;
 }
 
 .heroImageWrap {
-    flex: 0 0 42%;
-    display: flex;
-    justify-content: center;
-}
-
-.heroImage {
-    width: min(320px, 100%);
-    height: auto;
-    display: block;
-    image-rendering: auto;
+    display: none; /* Hide since image is removed */
 }
 
 /*Path Cards Section*/
 .pathSection {
-    background: linear-gradient(180deg, #361759 0%, #2596BE 50%, #361759 100%);
-    padding: 44px 22px 62px 22px !important;
+    background: linear-gradient(180deg, #3b1a62 0%, #2596BE 50%, #3b1a62 100%);
+    padding: 4rem 2rem 5rem 2rem;
+    position: relative;
+}
+
+.pathSection::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1));
+    pointer-events: none;
 }
 
 .pathHeader {
     text-align: center;
     color: white;
     max-width: 760px;
-    margin: 0 auto 34px auto;
+    margin: 0 auto 3rem auto;
 }
 
 .pathHeader h2 {
@@ -154,7 +205,7 @@
 }
 
 .pathCard h3 {
-    color: #2c1454;
+    color: #3b1a62;
     font-size: clamp(1.7rem, 2.1vw, 2.1rem);
     margin-bottom: 10px;
 }
@@ -174,6 +225,12 @@
     font-weight: 600;
     margin-top: 12px;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pathButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .studentPrimary {
@@ -182,10 +239,19 @@
     background: linear-gradient(90deg, #2563eb 0%, #0891b2 100%);
 }
 
+.studentPrimary:hover {
+    background: linear-gradient(90deg, #1d4ed8 0%, #0e7490 100%);
+}
+
 .studentSecondary {
     border: 2px solid #2563eb;
     color: #2563eb;
     background: transparent;
+}
+
+.studentSecondary:hover {
+    background: #2563eb;
+    color: white;
 }
 
 .professionalPrimary {
@@ -194,16 +260,25 @@
     background: linear-gradient(90deg, #a21caf 0%, #db2777 100%);
 }
 
+.professionalPrimary:hover {
+    background: linear-gradient(90deg, #86198f 0%, #be185d 100%);
+}
+
 .professionalSecondary {
     border: 2px solid #a21caf;
     color: #a21caf;
     background: transparent;
 }
 
+.professionalSecondary:hover {
+    background: #a21caf;
+    color: white;
+}
+
 /*Journey Section*/
 .journeySection {
-    background: white;
-    padding: 42px 28px 0 28px !important;
+    background: linear-gradient(to bottom, white 0%, #f8f9fa 100%);
+    padding: 4rem 2rem 0 2rem;
 }
 
 .journeyHeader {
@@ -213,7 +288,7 @@
 }
 
 .journeyHeader h2 {
-    color: #2f1455;
+    color: #3b1a62;
     font-size: clamp(1.85rem, 2.8vw, 2.4rem);
     margin-bottom: 10px;
 }
@@ -245,11 +320,11 @@
     place-items: center;
     color: white;
     font-size: 2rem;
-    background: linear-gradient(180deg, #361759 0%, #2596BE 100%);
+    background: linear-gradient(180deg, #3b1a62 0%, #2596BE 100%);
 }
 
 .milestoneCard h3 {
-    color: #32145a;
+    color: #3b1a62;
     font-size: clamp(2.1rem, 3.3vw, 2.9rem);
     margin-bottom: 6px;
 }
@@ -261,13 +336,14 @@
 }
 
 .missionPanel {
-    background: #f2f4f6;
+    background: linear-gradient(135deg, #f2f4f6 0%, #e8eaed 100%);
     text-align: center;
-    padding: 76px 24px;
+    padding: 5rem 2rem;
+    border-radius: 0;
 }
 
 .missionPanel h3 {
-    color: #2f1455;
+    color: #3b1a62;
     font-size: clamp(1.95rem, 3vw, 2.5rem);
     margin-bottom: 20px;
 }
@@ -283,8 +359,8 @@
 
 /*Products Section*/
 .productsSection {
-    background: #f5f6f8;
-    padding: 38px 20px 56px 20px !important;
+    background: linear-gradient(to bottom, #f5f6f8 0%, #ffffff 100%);
+    padding: 3rem 2rem 4rem 2rem;
 }
 
 .productsHeader {
@@ -294,7 +370,7 @@
 }
 
 .productsHeader h2 {
-    color: #2f1455;
+    color: #3b1a62;
     font-size: clamp(1.95rem, 2.9vw, 2.5rem);
     margin-bottom: 8px;
 }
@@ -314,8 +390,8 @@
 }
 
 .productCard {
-    background: #f0f1f4;
-    border: 1px solid #dfdfe5;
+    background: white;
+    border: 1px solid #eee;
     border-radius: 14px;
     padding: 30px 26px 20px 26px;
     display: flex;
@@ -323,22 +399,12 @@
     max-width: 560px;
     width: 100%;
     justify-self: center;
+    border-top: 8px solid #3b1a62; /* Matches Learn More button */
 }
 
-.productCardBlue {
-    border-top: 8px solid #1f86ef;
-}
-
-.productCardPink {
-    border-top: 8px solid #d93aae;
-}
-
-.productCardGreen {
-    border-top: 8px solid #03bf99;
-}
-
-.productCardOrange {
-    border-top: 8px solid #ff6234;
+/* Remove varied border colors - classes kept for structure but styles unified */
+.productCardBlue, .productCardPink, .productCardGreen, .productCardOrange {
+    border-top: 8px solid #3b1a62;
 }
 
 .productIcon {
@@ -350,23 +416,18 @@
     font-size: 1.8rem;
     color: white;
     margin-bottom: 18px;
-    background: linear-gradient(135deg, #1d7bf2 0%, #13b3d5 100%);
+    background: #3b1a62; /* Matches Learn More button */
 }
 
-.productCardPink .productIcon {
-    background: linear-gradient(135deg, #9742ff 0%, #e8369a 100%);
-}
-
-.productCardGreen .productIcon {
-    background: linear-gradient(135deg, #0fbf75 0%, #00c8bb 100%);
-}
-
+/* Remove varied icon backgrounds */
+.productCardPink .productIcon, 
+.productCardGreen .productIcon, 
 .productCardOrange .productIcon {
-    background: linear-gradient(135deg, #ff7a00 0%, #ff2e57 100%);
+    background: #3b1a62;
 }
 
 .productCard h3 {
-    color: #32175a;
+    color: #3b1a62;
     font-size: clamp(1.7rem, 2.1vw, 2.1rem);
     margin-bottom: 10px;
 }
@@ -393,8 +454,8 @@
 
 /*Partnership Section*/
 .partnershipSection {
-    background: #f5f6f8;
-    padding: 42px 24px 54px 24px !important;
+    background: linear-gradient(to bottom, #ffffff 0%, #f9fafb 100%);
+    padding: 4rem 2rem;
 }
 
 .partnershipHeader {
@@ -404,7 +465,7 @@
 }
 
 .partnershipHeader h2 {
-    color: #2f1455;
+    color: #3b1a62;
     font-size: clamp(1.95rem, 2.9vw, 2.5rem);
     margin-bottom: 10px;
 }
@@ -461,7 +522,7 @@
     max-width: 1300px;
     margin: 0 auto;
     border-radius: 20px;
-    background: linear-gradient(180deg, #361759 0%, #2596BE 100%);
+    background: linear-gradient(180deg, #3b1a62 0%, #2596BE 100%);
     text-align: center;
     color: white;
     padding: 60px 20px;
@@ -484,7 +545,7 @@
     border: none;
     border-radius: 10px;
     background: white;
-    color: #331760;
+    color: #3b1a62;
     font-size: clamp(0.98rem, 1.08vw, 1.08rem);
     font-weight: 700;
     padding: 12px 18px;
@@ -493,8 +554,8 @@
 
 /*Team Section*/
 .teamSection {
-    background: #f5f6f8;
-    padding: 34px 24px 36px 24px !important;
+    background: linear-gradient(to bottom, #f5f6f8 0%, #ffffff 100%);
+    padding: 4rem 2rem;
 }
 
 .teamHeader {
@@ -504,7 +565,7 @@
 }
 
 .teamHeader h2 {
-    color: #2f1455;
+    color: #3b1a62;
     font-size: clamp(1.95rem, 2.9vw, 2.5rem);
     margin-bottom: 12px;
 }
@@ -544,7 +605,7 @@
 }
 
 .teamSliderCard h3 {
-    color: #32165a;
+    color: #3b1a62;
     font-size: clamp(1.45rem, 1.8vw, 1.7rem);
     margin-bottom: 8px;
 }
@@ -605,8 +666,8 @@
 
 /*Success Stories Section*/
 .successSection {
-    background: #f5f6f8;
-    padding: 34px 24px 34px 24px !important;
+    background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+    padding: 4rem 2rem;
 }
 
 .successHeader {
@@ -616,7 +677,7 @@
 }
 
 .successHeader h2 {
-    color: #2f1455;
+    color: #3b1a62;
     font-size: clamp(1.95rem, 2.9vw, 2.5rem);
     margin-bottom: 10px;
 }
@@ -710,7 +771,7 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: linear-gradient(180deg, #361759 0%, #2596BE 100%);
+    background: linear-gradient(180deg, #3b1a62 0%, #2596BE 100%);
     color: white;
     display: grid;
     place-items: center;
@@ -718,14 +779,14 @@
 }
 
 .storyAuthor h3 {
-    color: #3a1a63;
+    color: #3b1a62;
     font-size: clamp(1.02rem, 1.12vw, 1.1rem);
 }
 
 /*Contact Section*/
 .contactSection {
-    background: #f5f6f8;
-    padding: 14px 24px 56px 24px !important;
+    background: linear-gradient(to bottom, #f8f9fa 0%, #f0f1f3 100%);
+    padding: 4rem 2rem;
 }
 
 .contactHeader {
@@ -734,7 +795,7 @@
 }
 
 .contactHeader h2 {
-    color: #2f1455;
+    color: #3b1a62;
     font-size: clamp(1.95rem, 2.9vw, 2.5rem);
     margin-bottom: 10px;
 }
@@ -770,7 +831,7 @@
 }
 
 .contactItem h3 {
-    color: #3a1a63;
+    color: #3b1a62;
     font-size: clamp(1.14rem, 1.35vw, 1.3rem);
     margin-bottom: 2px;
 }
@@ -829,7 +890,7 @@
 
 /*Footer Styles*/
 .footer {
-    background-color: #361759;
+    background-color: #3b1a62;
     color: white;
     padding: 0 18px;
 }
@@ -898,34 +959,55 @@
 @media (max-width: 900px) {
     .Navbar {
         padding: 0;
+        height: 60px;
+    }
+
+    .navContainer {
+        padding: 0;
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .navTopBar {
         display: flex;
         justify-content: space-between;
-        padding: 8px 14px;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        height: 60px;
+        width: 100%;
     }
 
     .menuToggle {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 38px;
-        height: 38px;
+        width: 40px;
+        height: 40px;
         border: none;
         background: transparent;
         color: white;
-        font-size: 2rem;
-        line-height: 1;
+        font-size: 1.5rem;
         cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+    .Navbar.scrolled .menuToggle {
+        color: #2c3e50;
     }
 
     .navList {
         display: none;
         flex-direction: column;
         align-items: stretch;
-        gap: 4px;
-        padding: 8px 14px 12px 14px;
+        gap: 0;
+        padding: 1rem;
+        background: rgba(59, 26, 98, 0.98);
+        width: 100%;
+    }
+
+    .Navbar.scrolled .navList {
+        background: white;
+        border-top: 1px solid #e0e0e0;
     }
 
     .desktopLogo {
@@ -936,17 +1018,32 @@
         display: flex;
     }
 
+    .navItem {
+        width: 100%;
+    }
+
     .navItem a {
         width: 100%;
         justify-content: flex-start;
-        padding: 10px 12px;
-        font-size: 0.95rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+    }
+
+    .navItem a:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .Navbar.scrolled .navItem a:hover {
+        background: rgba(59, 26, 98, 0.05);
     }
 
     .heroSection {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 18px 24px 28px 24px !important;
+        padding: 0 1.5rem !important;
+        min-height: 100vh;
+    }
+
+    body.navbar-scrolled .heroSection {
+        padding-top: 60px !important;
     }
 
     .heroImageWrap {
